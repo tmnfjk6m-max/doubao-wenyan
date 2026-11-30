@@ -18,6 +18,7 @@ import argparse, hashlib, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECKER = os.path.join(HERE, "04_校驗器_v2.py")
 CACHE = os.path.expanduser("~/.cache/wenyan_eval.json")
+TARGET = {"d1": 0.75, "d2": 0.80, "d3": 0.85}
 
 
 def base_verdicts():
@@ -107,14 +108,14 @@ def main():
         print("無較基線之退步")
 
     if a.apply:
-        d2 = next((s for s in summary if " d2:" in s), "")
-        m = re.search(r"平均壓縮 ([\d.]+)", d2)
+        line = next((s for s in summary if s.strip().startswith(f"{a.level}:")), "")
+        m = re.search(r"平均壓縮 ([\d.]+)", line)
         rate = float(m.group(1)) if m else 1.0
-        if rate <= 0.80 and not fails:
+        if rate <= TARGET.get(a.level, 0.80) and not fails:
             open(a.set, "w", encoding="utf-8").write("\n".join(json.dumps(r, ensure_ascii=False) for r in rows))
-            print(f"已寫回 {a.set}（D2 {rate:.2f}）")
+            print(f"已寫回 {a.set}（{a.level} {rate:.2f}）")
         else:
-            print(f"未寫回：D2 {rate:.2f}，失敗 {len(fails)} 條")
+            print(f"未寫回：{a.level} {rate:.2f}（標 {TARGET.get(a.level,0.8):.2f}），退步 {len(fails)} 條")
 
 
 if __name__ == "__main__":
