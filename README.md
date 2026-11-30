@@ -72,10 +72,9 @@ python3 scripts/04_校驗器_v1.py --input references/03_評測集_v1.jsonl
 
 ## 改進建議 / Feedback
 
-此倉長期開放改進窗口，舉凡錯漏、功能、用法與文件之議，皆樂於收受：
+此倉長期開放改進窗口，舉凡錯漏、功能、用法與文件之議，皆樂於收受。填表時於「這是哪一個專案」選本倉即可；選單最末有「其他」，可自由填寫。
 
-- **開 Issue**：[使用「改進建議」範本](https://github.com/tmnfjk6m-max/doubao-wenyan/issues/new?template=improvement.yml)
-- **來信**：tmnfjk6m@icloud.com（飛書帳號統一信箱）
-- **全部專案總覽**：https://tmnfjk6m-max.github.io/project-feedback/
+- **[填寫改進意見表單](https://ecny0csqbqji.feishu.cn/share/base/shrcnwH7uzeamx0a1tLhLMfnfuc)**
+- **[全部專案總覽](https://tmnfjk6m-max.github.io/project-feedback/)**
 
-Suggestions and bug reports are welcome via GitHub Issues or email (tmnfjk6m@icloud.com).
+Suggestions are welcome through the Feishu feedback form: https://ecny0csqbqji.feishu.cn/share/base/shrcnwH7uzeamx0a1tLhLMfnfuc
