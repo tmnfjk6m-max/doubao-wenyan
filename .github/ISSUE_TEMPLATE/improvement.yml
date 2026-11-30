@@ -1,0 +1,33 @@
+name: 改進建議
+description: 提出功能、內容或用法上的改進意見
+title: "[改進] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝提出改進意見。若不便公開留言，亦可來信 tmnfjk6m@icloud.com。
+
+  - type: textarea
+    id: current
+    attributes:
+      label: 現況與問題
+      description: 簡述目前的做法或內容，以及不便之處。
+      placeholder: 例如：README 第三步的指令在 zsh 下會失敗……
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建議改法
+      description: 希望怎麼改，或期望的結果。
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: 聯絡方式（可留空）
+      description: 希望收到回覆時可留信箱。
+    validations:
+      required: false
