@@ -41,7 +41,7 @@ def main():
     d = load()
 
     if a.cmd == "new":
-        n = len(d["edicts"]) + 1
+        n = max((int(e["id"].split("-")[1]) for e in d["edicts"] if str(e.get("id", "")).startswith("E-")), default=0) + 1
         now = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
         d["edicts"].insert(0, {
             "id": f"E-{n:03d}", "title": a.title, "stage": "太子",
