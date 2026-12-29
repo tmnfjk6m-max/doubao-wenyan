@@ -56,7 +56,7 @@ description: 把豆包輸出由白話轉文言（D1 淺近／D2 奏對／D3 駢�
 5. **收句**：拆定語、去系詞與泛動詞（進行討論→議）、合主語、並列不複中心。
 6. **驗閘**：壓縮率（D1 ≤0.75、D2 ≤0.80）、六錨點、可讀；三者有一不合，回退白話。
 
-清單見 `references/06_刪字清單_v1.md`（甲乙二表、句法四法、五戒）；量尺 `python3 ~/Doubao/tools/wenyan_trim.py --file 稿.md`。
+清單見 `references/06_刪字清單_v1.md`（甲乙二表、句法四法、五戒）；量尺 `python3 ~/Doubao/tools/wenyan_trim.py --file 稿.md`（此檔已佚，2026-12-29 查未見；補記見 Obsidian「Skill LLM Wiki/缺檔補遺」；暫以 `scripts/04_校驗器_v2.py` 之 F 壓縮率代之）。
 
 **假省字五戒**：四字連排、生僻古字、數字漢化、之乎者也填充、引詩句作裝飾——皆不減字，唯增 token。
 
@@ -112,6 +112,6 @@ description: 把豆包輸出由白話轉文言（D1 淺近／D2 奏對／D3 駢�
 3. **三層交付**：對話（短）／檔案（詳）／倉庫（存）。同一內容不得兩處全文重複。
 4. **工具結果**：單筆 ≤1,500 token；一律經 `~/Doubao/tools/cap.py` 包裹；整檔改 snippet 或 Grep 定位，不整檔讀。
 5. **固定開銷**：新對話先讀交接 CURRENT 約 600 token；本檔 ≤12,000 字，細則置 references 按需讀。
-6. **自查工具**：`python3 ~/Doubao/tools/wenyan_budget.py --file 稿.md`（出字數、估 token、冗語清單）；`--strip` 可先去冗語再校。
-7. **工具調用三戒**（2026-12-01 增）：改稿走 `scripts/wenyan_eval.py --edits edits.json`，不塞命令行；校驗只取六行，不全表、同稿不重跑；一次調用兼改、驗、判，不拆三步。細則見 `references/07_工具調用省法_v1.md`——開窗固定層 18,451 token，**少開窗重於少寫字**。
+6. **自查工具**：`python3 ~/Doubao/tools/wenyan_budget.py --file 稿.md`（出字數、估 token、冗語清單）；`--strip` 可先去冗語再校。（註：此檔已佚，2026-12-29 查未見；補記見 Obsidian「Skill LLM Wiki/缺檔補遺」；字數暫以 `wc -m` 自計）
+7. **工具調用三戒**（2026-12-01 增）：改稿走 `scripts/wenyan_eval.py --edits edits.json`，不塞命令行；校驗只取六行，不全表、同稿不重跑；一次調用兼改、驗、判，不拆三步。細則見 `references/07_工具調用省法_v1.md`——開窗固定層 18,451 token，**少開窗重於少寫字**。（註：`wenyan_eval.py` 已佚，2026-12-29 查未見；補記見 Obsidian「Skill LLM Wiki/缺檔補遺」）
 8. **驗收**：每輪助手輸出 ≤3,000 字元（白話：三千字元），工具結果合計 ≤8,000 token（白話：八千）；連兩輪超者，下輪強制壓縮。
